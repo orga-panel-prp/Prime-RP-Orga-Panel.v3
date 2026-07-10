@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRP Organisation Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="Panel.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ===== TOPBAR ===== -->
+  <header class="topbar">
+    <div class="topbar__brand">
+      <div class="topbar__badge">PRP</div>
+      <div class="topbar__title">
+        <h1>Organisation Panel</h1>
+        <span>Personalakten &amp; Verwaltungssystem</span>
+      </div>
+    </div>
+    <div class="topbar__meta">
+      <div class="topbar__clock" id="clock">--:--:--</div>
+      <div class="topbar__counter">
+        <span id="entryCount">0</span> Einträge gespeichert
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+
+      <section class="sidebar__block">
+        <h2 class="sidebar__label">Organisation</h2>
+        <div class="org-list" id="orgList">
+          <button class="org-btn" data-org="mrpd" data-color="blue">
+            <span class="org-btn__dot"></span>
+            <span class="org-btn__text">
+              <strong>MRPD</strong>
+              <small>Mission Row Police Department</small>
+            </span>
+          </button>
+          <button class="org-btn" data-org="sahp" data-color="amber">
+            <span class="org-btn__dot"></span>
+            <span class="org-btn__text">
+              <strong>SAHP</strong>
+              <small>San Andreas Highway Patrol</small>
+            </span>
+          </button>
+          <button class="org-btn" data-org="gov" data-color="grey">
+            <span class="org-btn__dot"></span>
+            <span class="org-btn__text">
+              <strong>GOV</strong>
+              <small>Government</small>
+            </span>
+          </button>
+          <button class="org-btn" data-org="fib" data-color="red">
+            <span class="org-btn__dot"></span>
+            <span class="org-btn__text">
+              <strong>FIB</strong>
+              <small>Federal Investigation Bureau</small>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section class="sidebar__block">
+        <h2 class="sidebar__label">Vorlage</h2>
+        <div class="tpl-list" id="tplList">
+          <button class="tpl-btn" data-tpl="einstellung">
+            <span class="tpl-btn__icon">＋</span> Einstellung
+          </button>
+          <button class="tpl-btn" data-tpl="kuendigung">
+            <span class="tpl-btn__icon">✕</span> Kündigung
+          </button>
+          <button class="tpl-btn" data-tpl="aenderung">
+            <span class="tpl-btn__icon">⇄</span> Änderungen
+          </button>
+          <button class="tpl-btn" data-tpl="event">
+            <span class="tpl-btn__icon">★</span> Event Protokoll
+          </button>
+        </div>
+      </section>
+
+      <section class="sidebar__block sidebar__block--grow">
+        <h2 class="sidebar__label">
+          Verlauf
+          <button class="link-btn" id="clearHistoryBtn" title="Gesamten Verlauf löschen">leeren</button>
+        </h2>
+        <input type="text" id="historySearch" class="history-search" placeholder="Verlauf durchsuchen...">
+        <div class="stats-chips" id="statsChips"></div>
+        <div class="history-list" id="historyList">
+          <p class="history-empty" id="historyEmpty">Noch keine gespeicherten Einträge.</p>
+        </div>
+        <button class="btn btn--ghost btn--full" id="exportBtn">⬇ Verlauf exportieren (.txt)</button>
+      </section>
+
+    </aside>
+
+    <!-- ===== MAIN ===== -->
+    <main class="main">
+
+      <div class="main__grid">
+
+        <!-- FORM -->
+        <section class="panel" id="formPanel">
+          <div class="panel__head panel__head--stack">
+            <div class="panel__head-row">
+              <h2 id="formTitle">Vorlage — Einstellung</h2>
+              <span class="panel__hint" id="formOrgHint">Bitte Organisation wählen</span>
+            </div>
+            <div class="progress">
+              <div class="progress__bar"><div class="progress__fill" id="progressFill"></div></div>
+              <span class="progress__label" id="progressLabel">0/0 Felder ausgefüllt</span>
+            </div>
+          </div>
+          <form id="dataForm" class="form" autocomplete="off"></form>
+        </section>
+
+        <!-- PREVIEW -->
+        <section class="panel panel--preview">
+          <div class="panel__head">
+            <h2>Live-Vorschau</h2>
+            <span class="panel__hint">Wird automatisch aktualisiert</span>
+          </div>
+
+          <div class="doc" id="docCard">
+            <div class="doc__seal" id="docSeal">–</div>
+            <div class="doc__org" id="docOrg">Keine Organisation gewählt</div>
+            <div class="doc__type" id="docType">Vorlage — Einstellung</div>
+            <pre class="doc__body" id="docBody">Fülle das Formular aus, um die Vorschau zu sehen…</pre>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn--primary" id="copyBtn">📋 Kopieren</button>
+            <button class="btn btn--success" id="saveBtn">💾 Speichern</button>
+            <button class="btn btn--danger" id="resetBtn">🗑 Zurücksetzen</button>
+          </div>
+          <p class="actions__tip">Tipp: <kbd>Strg</kbd> + <kbd>Enter</kbd> kopiert die Vorschau direkt.</p>
+
+        </section>
+
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="Panel.js"></script>
+</body>
+</html>
